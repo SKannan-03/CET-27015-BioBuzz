@@ -36,7 +36,6 @@ public class TeleOpRebirth extends LinearOpMode {
     public DcMotor turretTransfer;
 
     public Servo flowerRamp1;
-    public Servo flowerRamp2;
 
     public DcMotorEx intakeMotor;
 
@@ -46,7 +45,7 @@ public class TeleOpRebirth extends LinearOpMode {
     public boolean transferToggle = false;
     public boolean typeToggle = true;
 
-    public double currentVel = 1416;
+    public double currentVel = 3250;
     public double velPresetOff = 0;
 
     // i guess we countin game pieces now
@@ -108,6 +107,7 @@ public class TeleOpRebirth extends LinearOpMode {
 //        shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
         shooterServo = hardwareMap.get(Servo.class, "shooterServo");
         shooterServo.setDirection(Servo.Direction.REVERSE);
+        shooterLight = hardwareMap.get(Servo.class, "shooterLight");
 
         turretServo = hardwareMap.get(CRServo.class, "turretServo");
         turretTransfer = hardwareMap.get(DcMotor.class, "turretTransfer");
@@ -115,8 +115,6 @@ public class TeleOpRebirth extends LinearOpMode {
 //        magLimit = hardwareMap.get(DigitalChannel.class, "magLimit");
 
         flowerRamp1 = hardwareMap.get(Servo.class, "flowerRamp1");
-        flowerRamp2 = hardwareMap.get(Servo.class, "flowerRamp2");
-        flowerRamp2.setDirection(Servo.Direction.REVERSE);
 
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -172,13 +170,15 @@ public class TeleOpRebirth extends LinearOpMode {
                 // shooterMotor.setVelocity(currentVel);
                 // shooterMotor2.setVelocity(currentVel);
 
-                shooter.setRPM(3250);
+                shooter.setRPM(currentVel);
+                shooterLight.setPosition(0.5);
             } else {
                 //    limelight.pipelineSwitch(0);
                 // shooterMotor.setVelocity(0);
                 // shooterMotor2.setVelocity(0);
 
                 shooter.stopMotor();
+                shooterLight.setPosition(0.277);
             }
 
             if (transferToggle && !reverseToggle) {
@@ -209,13 +209,10 @@ public class TeleOpRebirth extends LinearOpMode {
 
             if (gamepad2.dpadLeftWasPressed()) {
                 flowerRamp1.setPosition(0.1155);
-                flowerRamp2.setPosition(0.1155);
             } else if (gamepad2.dpadUpWasPressed()) {
                 flowerRamp1.setPosition(0.429);
-                flowerRamp2.setPosition(0.429);
             } else if (gamepad2.dpadRightWasPressed()) {
                 flowerRamp1.setPosition(0.5);
-                flowerRamp2.setPosition(0.5);
             }
 
 //            if (gamepad2.left_trigger_pressed) {
@@ -225,15 +222,14 @@ public class TeleOpRebirth extends LinearOpMode {
 //            } else {
 //                turretServo.setPower(0);
 //            }
-
-//            if (gamepad1.dpadUpWasPressed() && currentVel < 2360) {
-//                currentVel += 236;
-//            } else if (gamepad1.dpadDownWasPressed() && currentVel > 0) {
-//                currentVel -= 236;
-            /*}*/  if (gamepad2.dpadUpWasPressed() && currentVel < 2360) {
-                currentVel += 47.2;
-            } else if (gamepad2.dpadDownWasPressed() && currentVel > 0) {
-                currentVel -= 47.2;
+            if (gamepad1.dpadUpWasPressed() && currentVel < 6000) {
+                currentVel += 250;
+            } else if (gamepad1.dpadDownWasPressed() && currentVel > 2500) {
+                currentVel -= 250;
+            } else if (gamepad2.dpadUpWasPressed() && currentVel < 6000) {
+                currentVel += 250;
+            } else if (gamepad2.dpadDownWasPressed() && currentVel > 2500) {
+                currentVel -= 250;
             }
 
             if (gamepad2.aWasPressed()) {
